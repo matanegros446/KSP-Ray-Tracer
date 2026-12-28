@@ -119,7 +119,6 @@ MIT, see `LICENSE`. The parts by Ishiaki keep their own license, CC BY 4.0: see 
 
 ## Credits
 
-- **Luis**: idea, art direction and testing in KSP, and KSPPathTracer, which the tracer comes from.
 - **Claude (Anthropic)**: design and programming of the menu, the tracer, the light probes and the shaders, the build script, the
   documentation and the English translation.
 - **Ishiaki**: the camera look, the light from windows and the red lamps. They come from
