@@ -3,7 +3,6 @@
 ![Ray tracing off and on](header-vab-off-on.png)
 
 Traced shadows, reflections and bounced light for KSP Retooled 1.13 (Unity 6000.7). It doesn't touch the game's files.
-Traced shadows, reflections and bounced light for KSP Retooled 1.13 (Unity 6000.7). It doesn't touch the game's files.
 
 It is still under development. Back up your saves before trying it.
 
