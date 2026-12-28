@@ -74,18 +74,6 @@ Up to 4 layers go in at once, the ones that matter most where you are. Auroras s
   down in bright views and darkened the creases a second time. Camera > "Extra creases" brings that last one back.
 - New: Camera > "Shadow darkness". 0 leaves the traced light as it is, higher values give darker, deeper shadows, and below 0 they get lighter.
 
-## Changes in the test versions (0.16)
-
-- Night has no made-up light: where the Sun is down, the sky gives almost none (2 %, starlight). Before, the whole planet got whatever
-  sunset the camera could see, and from far away its night side looked golden. This applies to every planet.
-- The planet seen from space is no longer traced: only the Sun lights it, as KSP and Scatterer already do.
-- Auroras no longer light the ground, unless you give them Light in `Clouds.cfg`.
-- Night exposure is fixed: it no longer changes with what enters or leaves the view. Camera > "Night exposure" sets it.
-- Up to 24 lamps in the rays, 4 before. At the KSC by night the set changed as the camera moved, and the scene jumped in light and color.
-- Fewer sparkles in dark scenes.
-- 0.16.1: the camera look loads again, and the flats of Minmus are a mirror.
-- 0.16.2: from high above, the night side of a planet no longer gets a light reddish tint from the sunset at its edge.
-
 ## Good to know
 
 - Craft lights cast traced shadows in Ray tracing and Path tracing.
