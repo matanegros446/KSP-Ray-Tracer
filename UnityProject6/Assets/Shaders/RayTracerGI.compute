@@ -1,0 +1,23 @@
+// Software variant (BVH on the CPU + traversal in compute). FXC, Direct3D 11 and 12.
+// KSP rasterizes what is seen first; shadows, bounces and reflections are traced here from those points.
+// KSP's direct light keeps the cloud and Parallax shadows; the traced shadow never uses the undisplaced
+// terrain as an occluder of the ground itself.
+
+#pragma kernel GITrace
+#pragma kernel GILite
+#pragma kernel GIProbeBegin
+#pragma kernel GIProbeSelect
+#pragma kernel GIProbeTrace
+#pragma kernel GIProbeBlend
+#pragma kernel GITemporal
+#pragma kernel GIAtrous
+#pragma kernel GIEnvironment
+#pragma kernel GICloudSeen
+#pragma kernel GICloudMap
+#pragma kernel GICloudSky
+#pragma kernel GICompositeWorld
+#pragma kernel GIPositions
+#pragma kernel KRTRevision162
+
+// The body lives in RayTracerGICore.hlsl (shared with RayTracerGIRT.compute)
+#include "RayTracerGICore.hlsl"

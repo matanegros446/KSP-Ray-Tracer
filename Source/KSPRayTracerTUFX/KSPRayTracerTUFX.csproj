@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>KSPRayTracerTUFX</AssemblyName>
+    <RootNamespace>KSPRayTracerTUFX</RootNamespace>
+    <OutputPath>..\..\GameData\KSPRayTracer\Plugins\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KSPRayTracer\KSPRayTracer.csproj"><Private>false</Private></ProjectReference>
+    <Reference Include="TUFX"><HintPath>$(TUFXDll)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

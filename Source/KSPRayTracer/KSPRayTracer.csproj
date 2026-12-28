@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>KSPRayTracer</AssemblyName>
+    <RootNamespace>KSPRayTracer</RootNamespace>
+    <OutputPath>..\..\GameData\KSPRayTracer\Plugins\</OutputPath>
+  </PropertyGroup>
+</Project>

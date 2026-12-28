@@ -1,0 +1,31 @@
+<Project>
+  <!--
+    KSP Ray Tracer for KSP Retooled 1.13 (Unity 6000.7): what the two DLLs share.
+    build.bat, in the root folder, builds them together with the shaders.
+    Built against the game's own DLLs (mscorlib, netstandard 2.1, Unity 6 modules): no targeting pack needed.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <KSPDir Condition="'$(KSPDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Kerbal Space Program</KSPDir>
+    <ManagedDir>$(KSPDir)/KSP_x64_Data/Managed</ManagedDir>
+    <TUFXDll Condition="'$(TUFXDll)' == ''">$(KSPDir)/GameData/TUFX/Plugins/TUFX.dll</TUFXDll>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <NoStdLib>true</NoStdLib>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <FrameworkPathOverride>$(ManagedDir)</FrameworkPathOverride>
+    <!-- CS0618: APIs marked obsolete in Unity 6 that still work in KSP's Built-in pipeline -->
+    <NoWarn>$(NoWarn);CS0649;CS0618;CS0612</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <GameDll Include="mscorlib;netstandard;System;System.Core;System.Xml;Assembly-CSharp;Assembly-CSharp-firstpass;KSPAssets" />
+    <GameDll Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.ManagedKernelModule;UnityEngine.AssetBundleModule;UnityEngine.InputLegacyModule" />
+    <GameDll Include="UnityEngine.IMGUIModule;UnityEngine.AnimationModule;UnityEngine.PhysicsModule;UnityEngine.ParticleSystemModule" />
+    <GameDll Include="UnityEngine.TextRenderingModule;UnityEngine.ImageConversionModule;UnityEngine.UI;UnityEngine.UIModule" />
+    <Reference Include="@(GameDll)"><HintPath>$(ManagedDir)/%(Identity).dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

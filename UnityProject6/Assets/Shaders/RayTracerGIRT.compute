@@ -1,0 +1,34 @@
+// KSPRayTracer RT: rasterized primary materials, explicit secondary paths and GGX reflections.
+// A cosine-integrated global environment keeps the same lighting beyond the local BVH.
+// Native direct light preserves cloud/Parallax shadows. Local traced contact shadows
+// never use an undisplaced terrain proxy as an additional primary solar occluder.
+// Reprojection and edge-aware temporal/atrous filtering reconstruct local irradiance.
+//
+// Hardware ray tracing variant: the same tracer as RayTracerGI.compute, but ALL the rays
+// (shadows from the Sun and local lights, GI bounces and reflections) go against the RTAS on the RT cores.
+// The hit points straight to its row in the DLL's flat store (no BVH on the CPU) to read normals, UV and
+// material (_HWInst/_HWRemap). If there are no attributes yet, it is shaded as an opaque fallback object.
+// Requires Direct3D 12 + DXR 1.1; Unity compiles it with DXC because of "#pragma require inlineraytracing".
+
+#pragma kernel GITrace
+#pragma kernel GILite
+#pragma kernel GIProbeBegin
+#pragma kernel GIProbeSelect
+#pragma kernel GIProbeTrace
+#pragma kernel GIProbeBlend
+#pragma kernel GITemporal
+#pragma kernel GIAtrous
+#pragma kernel GIEnvironment
+#pragma kernel GICloudSeen
+#pragma kernel GICloudMap
+#pragma kernel GICloudSky
+#pragma kernel GICompositeWorld
+#pragma kernel GIPositions
+#pragma kernel KRTRevision162
+
+#pragma require inlineraytracing
+// In Unity, Direct3D 12 uses the programs of the "d3d11" platform (as in Unity's official example).
+#pragma only_renderers d3d11
+
+#define KSPRT_HWRT 1
+#include "RayTracerGICore.hlsl"
